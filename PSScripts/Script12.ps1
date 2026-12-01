@@ -18,10 +18,16 @@ class UserInfo {
         $this.Department = $newDepartment
 
     }
+
+    UserInfo() {
+        $this.Department = 'Versandabteilung'
+    }
+
+    UserInfo($samaccountname) {
+        $this.samAccountName = $samaccountname
+        $this.Department = 'Versandabteilung'
+    }
 } 
 
-$usr = [UserInfo]::new()
-$usr.samAccountName = 'Ali'
-$usr.Department = 'Lager'
+$usr = [UserInfo]::new('Ali')
 $usr
-$usr.ChangeDepartment('Produktion')
