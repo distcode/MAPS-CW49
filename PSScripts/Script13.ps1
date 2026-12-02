@@ -6,6 +6,7 @@ class UserInfo {
     [string]$Department
 
     [datetime]$HireDate
+    [datetime]$DepartmentMovement
 
     [timespan]DurationOfEmployment() {
         
@@ -14,16 +15,21 @@ class UserInfo {
     }
 
     ChangeDepartment([string]$newDepartment) {
-
         $this.Department = $newDepartment
-
+        $this.DepartmentMovement = (Get-Date).Date
+    }
+    
+    ChangeDepartment([string]$newDepartment, [datetime]$DateOfMovement) {
+        $this.Department = $newDepartment
+        $this.DepartmentMovement = $DateOfMovement
     }
 
+    # Constructor
     UserInfo() {
         $this.Department = 'Versandabteilung'
     }
 
-    UserInfo($samaccountname) {
+    UserInfo([string]$samaccountname) {
         $this.samAccountName = $samaccountname
         $this.Department = 'Versandabteilung'
     }
