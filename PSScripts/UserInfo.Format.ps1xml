@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Configuration>
+	<ViewDefinitions>
+
+		<View>
+			<Name>Statistic</Name>
+			<ViewSelectedBy>
+				<TypeName>UserInfo</TypeName>
+			</ViewSelectedBy>
+
+			<TableControl>
+
+				<TableHeaders>
+
+					<TableColumnHeader>
+						<Label>samAccountName</Label>
+						<Alignment>left</Alignment>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Label>UPN</Label>
+					</TableColumnHeader>
+
+					<TableColumnHeader>
+						<Label>DaysLeftSignIn</Label>
+					</TableColumnHeader>
+
+				</TableHeaders>
+				<TableRowEntries>
+					<TableRowEntry>
+						<TableColumnItems>
+
+							<TableColumnItem>
+								<PropertyName>samAccountName</PropertyName>
+							</TableColumnItem>
+							
+							<TableColumnItem>
+								<PropertyName>UPN</PropertyName>
+							</TableColumnItem>
+
+							<TableColumnItem>
+								<ScriptBlock> $_.DaysLeftForSignIn() </ScriptBlock>
+							</TableColumnItem>
+
+						</TableColumnItems>
+					</TableRowEntry>
+				</TableRowEntries>
+
+			</TableControl>
+
+		</View>
+	</ViewDefinitions>
+</Configuration>

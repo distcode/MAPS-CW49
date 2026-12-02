@@ -16,37 +16,36 @@ class UserInfo {
             return $result
         }
     }
-    <# 
-    [int]$GroupMemberShips() {
-        $result = 
+    
+    [int]GroupMemberShips() {
+        $result = (Get-ADPrincipalGroupMembership -Identity $this.samAccountName).count
         return $result
-    } #>
+    } 
 
 }
 
-$ADUsers = Get-ADUser -Filter * -SearchBase 'ou=Sales,dc=dist,dc=loc' -Properties AccountExpirationDate
-$ADUsers += Get-ADUser -Filter * -SearchBase 'ou=it,dc=dist,dc=loc' -Properties AccountExpirationDate
+function Get-ADUserStatistic {
+    
+    $ADUsers = Get-ADUser -Filter * -SearchBase 'ou=Sales,dc=dist,dc=loc' -Properties AccountExpirationDate
+    $ADUsers += Get-ADUser -Filter * -SearchBase 'ou=it,dc=dist,dc=loc' -Properties AccountExpirationDate
 
-$Users = @()
+    $Users = @()
 
-foreach ( $tempUser in $ADUsers ) {
+    foreach ( $tempUser in $ADUsers ) {
 
-    $user = [UserInfo]::new()
+        $user = [UserInfo]::new()
 
-    $user.FirstName = $tempUser.GivenName
-    $user.LastName = $tempUser.Surname
-    $user.samAccountName = $tempUser.SamAccountName
-    $user.UPN = $tempUser.UserPrincipalName
-    if ( $tempUser.AccountExpirationDate ) {    
-        $user.ExpirationDate = $tempUser.AccountExpirationDate
+        $user.FirstName = $tempUser.GivenName
+        $user.LastName = $tempUser.Surname
+        $user.samAccountName = $tempUser.SamAccountName
+        $user.UPN = $tempUser.UserPrincipalName
+        if ( $tempUser.AccountExpirationDate ) {    
+            $user.ExpirationDate = $tempUser.AccountExpirationDate
+        }
+
+        $Users += $user
     }
 
-    $Users += $user
+    return $Users
 }
-
-foreach ($tempUser in $Users ) {
-
-    "$($tempUser.FirstName): $($tempUser.DaysLeftForSignIn())"
-}
-
 
