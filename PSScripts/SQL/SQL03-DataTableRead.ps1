@@ -17,6 +17,7 @@ $RowCount = $myDataAdapter.Fill($myDataTable)
 
 "Rows selected: $RowCount"
 
-$myDataTable
+$myDataTable # | Select-Object -Property FirstName, LastName,emailaddress
+
 
 $myConn.Close()
