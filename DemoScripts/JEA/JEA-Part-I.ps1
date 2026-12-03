@@ -35,6 +35,7 @@ $getUserInfo = @{
     ScriptBlock=
     {
         $PSSenderInfo
+        (Get-Date).ToShortDateString()
     }
 }
 

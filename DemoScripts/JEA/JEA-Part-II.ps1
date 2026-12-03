@@ -48,7 +48,10 @@ $Name = 'Generic'
 ## private Funktion definieren:
 $GetUserInfo = @{
     Name = 'Get-UserInfo'
-    ScriptBlock = { $PSSenderInfo }
+    ScriptBlock = { 
+        $PSSenderInfo 
+        (Get-Date).ToShortDateString()
+    }
 }
 
 ## Konfiguration definieren:
