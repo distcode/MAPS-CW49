@@ -24,6 +24,7 @@ class UserInfo {
     } 
 
 }
+
 function Write-Hello {
 
 
@@ -77,6 +78,8 @@ function Get-ADUserStatistic {
     return $Users
 }
 
+. $PSScriptRoot\Write-Goodby.ps1
+
 New-Alias -Name sos -Value Get-Help
 
 $MAPSCourse = 'CW49'
@@ -84,3 +87,5 @@ $MAPSCourse = 'CW49'
 Export-ModuleMember -Alias sos
 Export-ModuleMember -Variable MAPSCourse
 Export-ModuleMember -Function *
+
+[psobject].Assembly.GetType('System.Management.Automation.TypeAccelerators')::Add('UserInfo',[UserInfo])
