@@ -16,6 +16,8 @@ $myComm.CommandText = 'Select * From SalesLT.Customer'
 
 $myDataReader = $myComm.ExecuteReader()
 
+"Datarecords selected: $($myDataReader.RecordsAffected)"
+
 while ($myDataReader.read()) {
 
     "$($myDataReader.Item('Firstname')) $($myDataReader.Item('LastName'))"
