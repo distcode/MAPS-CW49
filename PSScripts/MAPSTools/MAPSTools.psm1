@@ -78,7 +78,7 @@ function Get-ADUserStatistic {
     return $Users
 }
 
-. $PSScriptRoot\Write-Goodby.ps1
+. $PSScriptRoot\Write-Goodbye.ps1
 
 New-Alias -Name sos -Value Get-Help
 
