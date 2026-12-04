@@ -26,6 +26,7 @@ try {
 }
 catch [System.DivideByZeroException] {
     "Du darfst nicht durch 0 dividieren."
+    return
 }
 catch {
     "Es ist ein Fehler aufgetreten."
@@ -35,5 +36,7 @@ catch {
     ' INVOCATION INFO '
     $Error[0].InvocationInfo
 }
-
-' *** FINISHED *** '
+finally {
+    <#Do this after the try block regardless of whether an exception occurred or not#>
+    ' *** FINISHED *** '
+}
